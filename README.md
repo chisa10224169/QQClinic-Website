@@ -13,8 +13,8 @@ utama proyek.
 | --- | --- |
 | Frontend | React 19 + Vite + Tailwind CSS v4 |
 | Backend | Node.js + Express.js 5 (REST API) |
-| Database | PostgreSQL (Supabase) — ditambahkan pada tahap berikutnya |
-| Keamanan | JWT, Bcrypt, CORS, Helmet — ditambahkan pada tahap berikutnya |
+| Database | PostgreSQL 15+ (Supabase) via driver `pg` |
+| Keamanan | Bcrypt (hash kata sandi), CORS, Helmet — JWT menyusul pada Tahap 3 |
 
 ## Struktur Proyek
 
@@ -32,13 +32,19 @@ utama proyek.
 │   └── package.json
 ├── backend/                   # Node.js + Express.js
 │   ├── src/
-│   │   ├── config/env.js      # Pembacaan & validasi variabel lingkungan
+│   │   ├── config/
+│   │   │   ├── env.js         # Pembacaan & validasi variabel lingkungan
+│   │   │   └── db.js          # Pool koneksi PostgreSQL (Subbab 6.2)
 │   │   ├── middleware/        # Handler 404 & error terpusat
 │   │   ├── routes/            # Health check (endpoint fitur menyusul)
+│   │   ├── scripts/           # Utilitas `db:check`
 │   │   ├── app.js             # Konfigurasi Express (CORS, Helmet, parser)
-│   │   └── server.js          # Entry point & graceful shutdown
+│   │   └── server.js          # Entry point, cek DB & graceful shutdown
 │   ├── .env.example
 │   └── package.json
+├── database/
+│   ├── schema.sql             # 8 tabel + ENUM, PK/FK, index (Tabel 6.2)
+│   └── seed.sql               # Data dummy (akun, profil, jadwal, antrean)
 ├── .gitignore
 └── README.md
 ```
